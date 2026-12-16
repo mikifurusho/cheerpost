@@ -254,6 +254,9 @@ main{max-width:640px;margin:0 auto;padding:8px 16px 56px}
 .go:disabled{background:light-dark(#e3d6c6,#4a3a36);color:light-dark(#8a7a70,#a8968c);box-shadow:none;cursor:default}
 .boost{display:flex;align-items:center;gap:12px;margin:22px 0 4px;padding:12px 14px;border:2px dashed #e8a87c;border-radius:14px;background:#fff6ee}
 .boost p{margin:0;font-size:14px;line-height:1.6;color:#7a4a2e}.boost b{font-size:15px;color:#c0583a}
+.boost svg{flex:none;width:112px;height:112px;margin:-6px -4px -6px -8px;overflow:visible}
+.boost .bnow{display:block;font-size:13px;color:var(--sub);margin-bottom:2px}
+.boost .bnow b{color:var(--ink-red);font-size:17px}
 .boost .pp{flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd36b 0 18%,transparent 19%),repeating-conic-gradient(#f2a03d 0 12deg,#e8604c 12deg 24deg);box-shadow:0 0 0 2px #fff inset}
 .need{font-size:14px;color:var(--sub);text-align:center;margin:8px 0 0}
 </style>
@@ -282,7 +285,7 @@ main{max-width:640px;margin:0 auto;padding:8px 16px 56px}
     <p class="note">「名前は出さない」にすると、寄せ書きには関係だけがのります（例：おうちの人より）。</p>
   </section>
 
-  <div class="boost"><span class="pp" aria-hidden="true"></span><p><b>エールを送ると、<br>クラスのポンポンが1本ふえるよ！</b><br>みんなでどんどんふやして、<br>ポンポンを大きくしようね！</p></div>
+  <div class="boost"><svg id="pomSvg3" viewBox="-100 -100 200 200" role="img" aria-label="いまのクラスのポンポン"></svg><p><span class="bnow" id="bnow"></span><b>エールを送ると、<br>ポンポンが1本ふえるよ！</b><br>みんなでどんどんふやして、<br>ポンポンを大きくしようね！</p></div>
   <div class="err" id="err" role="alert"></div>
   <button class="go" id="next" disabled>確認する</button>
   <p class="need" id="need">1〜3を選ぶと、確認に進めます</p>
@@ -423,6 +426,7 @@ function pomShow(fresh){
   pomDraw($('pomSvg'),c,g,fresh);$('pomMsg').innerHTML=pomText(c,g);
   pomDraw($('pomSvg2'),c,g,fresh);const m=thanks||pomText(c,g);$('pomMsg2').innerHTML=m;
   $('pomMsg2').classList.toggle('fan',m===FANFARE);
+  pomDraw($('pomSvg3'),c,g,false);$('bnow').innerHTML=c>0?`いま <b>${c}</b> 本・${ringOf(c)}重目`:'まだ0本。1本目をどうぞ！';
   $('pcount').innerHTML=c>0?`いま <b>${c}</b> 本・${ringOf(c)}重目`:'';
   if(fresh&&(c===g||(c>0&&c%RING===0)))party();
 }
