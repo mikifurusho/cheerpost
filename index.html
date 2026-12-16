@@ -132,6 +132,7 @@ main{max-width:640px;margin:0 auto;padding:8px 16px 56px}
 .slate .odai{display:block;font-size:clamp(24px,6.6vw,32px);line-height:1.5;margin:10px 0 6px;font-weight:600;text-shadow:0 0 1px rgba(255,255,255,.6)}
 .slate .odai em{font-style:normal;color:#f2d46b}
 .slate .uline{display:block;width:78%;height:10px;margin:-2px 0 10px}
+.slate .doodle{display:block;width:62%;max-width:230px;height:auto;margin:10px 0 0 auto;opacity:.95}
 .slate .note{font-size:14px;line-height:1.6;color:#e9e6da!important;margin:0}
 .slate .side{writing-mode:vertical-rl;border-left:1.5px dashed rgba(255,255,255,.35);padding-left:8px;font-size:15px;line-height:1.7;display:flex;gap:14px;white-space:nowrap}
 .slate .side b{font-weight:600;color:#fff}
@@ -153,6 +154,24 @@ main{max-width:640px;margin:0 auto;padding:8px 16px 56px}
         <b class="odai">今年のあなたは<br><em>ここが</em>光ってた〜！！</b>
         <svg class="uline" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C40 2 80 9 120 5 S180 3 198 6" fill="none" stroke="#f2d46b" stroke-width="2.4" stroke-linecap="round"/></svg>
         <p class="note">集まったエールは、1月のレッスンで<br>「お年玉」としてお渡しします</p>
+        <svg class="doodle" viewBox="0 0 200 70" aria-hidden="true">
+          <defs><filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>
+          <g filter="url(#chalk)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke="rgba(255,255,255,.82)" stroke-width="2">
+              <circle cx="40" cy="20" r="8"/><path d="M36 19.5h.1M44 19.5h.1M36.5 23q3.5 3 7 0"/>
+              <path d="M40 28v18M40 46l-7 14M40 46l7 14M40 32l-13-11M40 32l13-11"/>
+            </g>
+            <g stroke="#f2d46b" stroke-width="1.8">
+              <path d="M21 17l-6-6M21 17l-8 0M21 17l-6 6M21 17l0-8M21 17l2-8M21 17l-3 8"/>
+              <path d="M59 17l6-6M59 17l8 0M59 17l6 6M59 17l0-8M59 17l-2-8M59 17l3 8"/>
+              <path d="M10 46l2 5 5 .5-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3 5-.5z"/>
+            </g>
+            <path stroke="#f0a3a3" stroke-width="1.8" d="M72 40c-4-6-11-1-6 5l6 5 6-5c5-6-2-11-6-5z"/>
+            <text x="90" y="34" fill="rgba(255,255,255,.85)" stroke="none" font-size="17" font-family="Klee One,serif" transform="rotate(-6 90 34)">ファイト〜！</text>
+            <path stroke="rgba(255,255,255,.6)" stroke-width="1.5" d="M92 42q40 6 90-4"/>
+            <path stroke="#f2d46b" stroke-width="1.6" d="M150 56l2 4 4 .4-3 2.4 1 4-3.5-2.3-3.5 2.3 1-4-3-2.4 4-.4z"/>
+          </g>
+        </svg>
       </div>
       <div class="side"><span id="today">12月17日（木）</span><span>日直　<b id="duty">ルル</b></span></div>
     </div>
