@@ -365,7 +365,8 @@ main{max-width:640px;margin:0 auto;padding:8px 16px 56px}
 {
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdcIiUs8louAQ6GUitEEOA4fBeAaNLRx9rXZkdd4LRwkmBNZw/formResponse';
 const E={to:'entry.544063996',rel:'entry.1327756881',stamp:'entry.1993024313',msg:'entry.98466826',who:'entry.756091737',show:'entry.624642741'};
-const MEMBERS=['オリーブ','サリー','オードリー','シャーロット','キャロル','ピーター','よっこちゃん','メロディ'];
+const MEMBERS=['オリーブ','サリー','オードリー','シャーロット','キャロル','ピーター','よっこ','メロディ'];
+const FORM_NAME={'よっこ':'よっこちゃん'}; // フォームの選択肢の書き方
 // 画面の言葉 → フォームの選択肢
 const RELS={'クラスメイト':'仲間','おうちの人':'家族','友だち':'友だち','先生・スタッフ':'先生・スタッフ'};
 const STAMPS={'がんばってる〜':'がんばってる〜','すごい！':'すごい','ありがとう':'ありがとう','いいね！':'いいね'};
@@ -384,7 +385,7 @@ const DECO={12:'<svg class="hat" viewBox="0 0 100 70" aria-hidden="true"><path d
 const st={to:null,rel:null,stamp:null,show:'名前を出す',sending:false};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const honor=n=>n.endsWith('ちゃん')?n:n+'さん';
+const honor=n=>n;
 $('previewBar').hidden=LIVE;
 {const d=new Date(),w='日月火水木金土'[d.getDay()];$('today').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日（'+w+'）';
  const N=['ルル','オリーブ','サリー','オードリー','シャーロット','キャロル','ピーター','よっこ','メロディ'];const k=Math.floor((d-new Date(2026,0,1))/864e5);$('duty').textContent=N[((k%N.length)+N.length)%N.length];}
@@ -464,7 +465,7 @@ function render(){
   group($('show'),SHOW,'show','pill');
 }
 const q=new URLSearchParams(location.search).get('to');
-if(q&&MEMBERS.includes(q))st.to=q;
+{const q2=q==='よっこちゃん'?'よっこ':q;if(q2&&MEMBERS.includes(q2))st.to=q2;}
 render();
 
 const NG=['死ね','しね','バカ','ばか','ブス','ぶす','うざ','きもい','キモい'];
@@ -497,7 +498,7 @@ $('send').onclick=async()=>{
   try{
     if(LIVE){
       const f=new URLSearchParams();
-      f.append(E.to,st.to);f.append(E.rel,RELS[st.rel]);f.append(E.stamp,STAMPS[st.stamp]);
+      f.append(E.to,FORM_NAME[st.to]||st.to);f.append(E.rel,RELS[st.rel]);f.append(E.stamp,STAMPS[st.stamp]);
       f.append(E.msg,$('msg').value.trim());f.append(E.who,$('who').value.trim());f.append(E.show,st.show);
       await fetch(FORM,{method:'POST',mode:'no-cors',body:f});
     }else{await new Promise(r=>setTimeout(r,500))}
